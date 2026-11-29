@@ -12,43 +12,38 @@
     h1 { font-size: 1.65rem; margin-bottom: 0.4rem; }
     p.subtitle { color: #94a3b8; font-size: 0.95rem; margin-bottom: 1.5rem; }
     form { display: flex; flex-direction: column; gap: 0.85rem; }
-   input[type="url"], input[type="text"], select { width: 100%; padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; margin-bottom: 1rem; font-family: inherit; }
-    input[type="url"]:focus { border-color: #38bdf8; }
+    input[type="url"], input[type="text"], select { width: 100%; padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; margin-bottom: 1rem; font-family: inherit; }
+    input[type="url"]:focus, input[type="text"]:focus, select:focus { border-color: #38bdf8; outline: none; }
     button { padding: 0.85rem; border: none; border-radius: 8px; background: #38bdf8; color: #0f172a; font-weight: 700; font-size: 1rem; cursor: pointer; transition: background 0.2s; }
     button:hover { background: #7dd3fc; }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
     
+    /* Utility Classes */
+    .hidden { display: none !important; }
+
     /* Security Alert (Red) */
-    .security-alert { margin-top: 1.25rem; padding: 1rem 1.1rem; background: rgba(239, 68, 68, 0.12); border: 1px solid #ef4444; border-left: 4px solid #ef4444; border-radius: 8px; display: none; flex-direction: column; gap: 0.4rem; }
-    .security-alert-header { display: flex; align-items: center; justify-content: space-between; color: #fca5a5; font-weight: 700; font-size: 0.98rem; }
-    .security-alert p { color: #fecaca; font-size: 0.88rem; line-height: 1.45; }
+    #securityAlert { display: none; background: #fee2e2; border-left: 4px solid #ef4444; color: #991b1b; padding: 1rem; border-radius: 8px; margin-top: 1rem; flex-direction: column; gap: 0.5rem; }
+    #securityAlert h3 { margin: 0; font-size: 1.1rem; color: #b91c1c; }
+    #securityAlert p { margin: 0; font-size: 0.9rem; }
+    #dismissAlertBtn { background: #ef4444; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer; margin-top: 0.5rem; font-weight: bold; }
+    #dismissAlertBtn:hover { background: #dc2626; }
     
-    /* Success Alert (Green) */
-    .success-alert { margin-top: 1.25rem; padding: 1rem 1.1rem; background: rgba(16, 185, 129, 0.12); border: 1px solid #10b981; border-left: 4px solid #10b981; border-radius: 8px; display: none; flex-direction: column; gap: 0.4rem; }
-    .success-alert-header { display: flex; align-items: center; justify-content: space-between; color: #34d399; font-weight: 700; font-size: 0.98rem; }
-    .success-alert p { color: #a7f3d0; font-size: 0.88rem; line-height: 1.45; }
-    
-    .dismiss-btn { background: transparent; padding: 0.15rem 0.45rem; font-size: 0.85rem; cursor: pointer; border-radius: 4px; }
-    .dismiss-red { color: #fca5a5; border: 1px solid rgba(252, 165, 165, 0.35); }
-    .dismiss-green { color: #34d399; border: 1px solid rgba(52, 211, 153, 0.35); }
-    
-    .result-box { margin-top: 1.4rem; padding: 1rem; background: #0f172a; border: 1px solid #334155; border-radius: 8px; display: none; align-items: center; justify-content: space-between; gap: 0.75rem; }
-    .result-box a { color: #38bdf8; text-decoration: none; font-weight: 600; word-break: break-all; }
-    .copy-btn { padding: 0.5rem 0.9rem; font-size: 0.85rem; background: #334155; color: #f8fafc; flex-shrink: 0; }
-    .error { margin-top: 1rem; color: #f87171; font-size: 0.9rem; display: none; }
-    .qr-prompt { margin-top: 1rem; padding: 0.9rem 1rem; background: #0f172a; border: 1px dashed #475569; border-radius: 8px; display: none; align-items: center; justify-content: space-between; gap: 0.75rem; }
-    .qr-prompt span { color: #cbd5e1; font-size: 0.9rem; }
-    .qr-gen-btn { padding: 0.5rem 0.9rem; font-size: 0.85rem; background: #0284c7; color: #ffffff; flex-shrink: 0; }
-    .qr-display { margin-top: 1rem; padding: 1.25rem; background: #0f172a; border: 1px solid #334155; border-radius: 8px; display: none; flex-direction: column; align-items: center; gap: 1rem; }
-    #qrcode { background: #ffffff; padding: 12px; border-radius: 8px; }
-    .download-btn { width: 100%; padding: 0.65rem; font-size: 0.9rem; background: #10b981; color: #0f172a; }
+    /* Result Box & QR Code */
+    #result { margin-top: 1.4rem; padding: 1.25rem; background: #0f172a; border: 1px solid #334155; border-radius: 8px; display: flex; flex-direction: column; gap: 1rem; text-align: center; }
+    #result a { color: #38bdf8; text-decoration: none; font-weight: 600; word-break: break-all; font-size: 1.1rem; }
+    #copyBtn { background: #334155; color: #f8fafc; }
+    #copyBtn:hover { background: #475569; }
+    #qrContainer { background: #ffffff; padding: 12px; border-radius: 8px; display: inline-block; margin: 0 auto; }
+    #downloadQrBtn { background: #10b981; color: #0f172a; }
+    #downloadQrBtn:hover { background: #059669; }
   </style>
 </head>
 <body>
   <div class="card">
     <h1>Shorten Your Link</h1>
-    <p class="subtitle">Drop your link here for instant shortening and security Checks</p>
-   <form id="shortenForm">
+    <p class="subtitle">Drop your link here for instant shortening and security checks.</p>
+    
+    <form id="shortenForm">
       <input type="url" id="longUrl" placeholder="https://example.com/long/url" required />
       <input type="text" id="customAlias" placeholder="Custom alias (optional)" pattern="[a-zA-Z0-9\-]+" />
       
@@ -61,51 +56,28 @@
 
       <button type="submit" id="submitBtn">Shorten URL</button>
     </form>
-    
-    </form>
-
-   <div id="result" class="hidden">
-        <p>Your short link:</p>
-        <a id="shortUrl" href="#" target="_blank"></a>
-        <button id="copyBtn">Copy</button>
-        
-        <!-- Added QR Code Container -->
-        <div id="qrContainer" style="margin-top: 15px; display: flex; justify-content: center;"></div>
-        <button id="downloadQrBtn" style="margin-top: 10px;">Download QR Code</button>
-    </div>
 
     <!-- The Security Alert Box -->
-    <div id="securityAlert" style="display: none; background: #fee2e2; color: #991b1b; padding: 1rem; border-radius: 8px; margin-top: 1rem; flex-direction: column; gap: 0.5rem;">
-        <h3 id="threatTitle" style="margin: 0; font-size: 1.1rem;"></h3>
-        <p id="threatMessage" style="margin: 0; font-size: 0.9rem;"></p>
-        <button id="dismissAlertBtn" style="background: #ef4444; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer; margin-top: 0.5rem;">Dismiss</button>
+    <div id="securityAlert">
+        <h3 id="threatTitle"></h3>
+        <p id="threatMessage"></p>
+        <button id="dismissAlertBtn">Dismiss Alert</button>
     </div>
 
-    <!-- Green Success Alert -->
-    <div class="success-alert" id="successAlert">
-      <div class="success-alert-header">
-        <span>URL is Safe!</span>
-        <button type="button" class="dismiss-btn dismiss-green" id="dismissSuccessBtn">Dismiss</button>
-      </div>
-      <p>No malware or phishing detected. Your shortened URL is ready below.</p>
+    <!-- The Result Box (Hidden by default) -->
+    <div id="result" class="hidden">
+        <p style="color: #94a3b8; font-size: 0.9rem;">Your safe, shortened link:</p>
+        <a id="shortUrl" href="#" target="_blank"></a>
+        <button id="copyBtn">Copy Link</button>
+        
+        <div id="qrContainer"></div>
+        <button id="downloadQrBtn">Download QR Code (PNG)</button>
     </div>
 
-    <div class="error" id="errorMsg"></div>
-    <div class="result-box" id="resultBox">
-      <a href="#" id="shortLink" target="_blank"></a>
-      <button type="button" class="copy-btn" id="copyBtn">Copy</button>
-    </div>
-    <div class="qr-prompt" id="qrPrompt">
-      <span>Do you want to generate a QR code?</span>
-      <button type="button" class="qr-gen-btn" id="generateQrBtn">Generate QR</button>
-    </div>
-    <div class="qr-display" id="qrDisplay">
-      <div id="qrcode"></div>
-      <button type="button" class="download-btn" id="downloadQrBtn">Download QR Code (PNG)</button>
-    </div>
   </div>
+
   <script>
-    const API_ENDPOINT = "https://ovipepopx0.execute-api.ap-south-1.amazonaws.com/shorten"
+    const API_ENDPOINT = "https://ovipepopx0.execute-api.ap-south-1.amazonaws.com"; 
 
     const form = document.getElementById("shortenForm");
     const longUrlInput = document.getElementById("longUrl");
@@ -121,11 +93,10 @@
     const resultDiv = document.getElementById("result");
     const shortUrlDisplay = document.getElementById("shortUrl");
     const copyBtn = document.getElementById("copyBtn");
-    
-    // QR Code Variables
     const qrContainer = document.getElementById("qrContainer");
     const downloadQrBtn = document.getElementById("downloadQrBtn");
 
+    // Hide alert when dismissed
     dismissAlertBtn.addEventListener("click", () => {
         securityAlert.style.display = "none";
     });
@@ -133,20 +104,19 @@
     form.addEventListener("submit", async (e) => {
         e.preventDefault(); 
         
+        // Reset UI state on new submission
         securityAlert.style.display = "none";
         resultDiv.classList.add("hidden");
-        submitBtn.textContent = "Shortening...";
+        submitBtn.textContent = "Scanning & Shortening...";
         submitBtn.disabled = true;
 
         try {
+            // Match the keys expected by app.py (longUrl, customAlias, etc.)
             const payload = { 
-                url: longUrlInput.value.trim(),
-                expiration_days: parseInt(expireSelect.value)
+                longUrl: longUrlInput.value.trim(),
+                customAlias: customAliasInput.value.trim() || null,
+                expirationDays: parseInt(expireSelect.value)
             };
-            
-            if (customAliasInput.value.trim()) {
-                payload.custom_alias = customAliasInput.value.trim();
-            }
 
             const response = await fetch(API_ENDPOINT, {
                 method: "POST",
@@ -156,60 +126,67 @@
             
             const data = await response.json();
 
-            if (data.error) {
-                threatTitle.textContent = "Error";
-                threatMessage.textContent = data.error;
+            // Handle HTTP 400 Bad Request (Security Alert from Python)
+            if (!response.ok) {
+                if (data.error === "SECURITY_ALERT") {
+                    threatTitle.textContent = "🚨 Malicious Link Blocked";
+                    threatMessage.textContent = data.message;
+                } else {
+                    threatTitle.textContent = "API Error";
+                    threatMessage.textContent = data.error || "Failed to process the URL.";
+                }
                 securityAlert.style.display = "flex";
-                return;
+                return; // Stop execution here
             }
 
-            if (!data.safe) {
-                threatTitle.textContent = data.threat_title;
-                threatMessage.textContent = data.alert_message;
-                securityAlert.style.display = "flex";
-            } else {
+            // Success Path (HTTP 200)
+            if (data.shortUrl) {
                 // 1. Show the Short URL
-                shortUrlDisplay.href = data.short_url;
-                shortUrlDisplay.textContent = data.short_url;
+                shortUrlDisplay.href = data.shortUrl;
+                shortUrlDisplay.textContent = data.shortUrl;
                 
                 // 2. Generate the QR Code
                 qrContainer.innerHTML = ""; 
                 new QRCode(qrContainer, {
-                    text: data.short_url,
-                    width: 128,
-                    height: 128
+                    text: data.shortUrl,
+                    width: 150,
+                    height: 150
                 });
 
-                // 3. Show the entire result box
+                // 3. Show the result box
                 resultDiv.classList.remove("hidden");
             }
         } catch (err) {
             threatTitle.textContent = "Connection Error";
-            threatMessage.textContent = "Failed to connect to the server.";
+            threatMessage.textContent = "Failed to connect to the backend server.";
             securityAlert.style.display = "flex";
+            console.error(err);
         } finally {
             submitBtn.textContent = "Shorten URL";
             submitBtn.disabled = false;
         }
     });
 
+    // Copy to clipboard
     copyBtn.addEventListener("click", () => {
         navigator.clipboard.writeText(shortUrlDisplay.href);
         copyBtn.textContent = "Copied!";
-        setTimeout(() => copyBtn.textContent = "Copy", 2000);
+        setTimeout(() => copyBtn.textContent = "Copy Link", 2000);
     });
 
-    // Your original QR Download Logic
+    // Download QR Code
     downloadQrBtn.addEventListener("click", () => {
         const canvas = qrContainer.querySelector("canvas");
         const img = qrContainer.querySelector("img");
         const dataUrl = canvas ? canvas.toDataURL("image/png") : (img ? img.src : "");
+        
         if (!dataUrl) return;
+        
         const link = document.createElement("a");
         link.href = dataUrl;
-        link.download = "short-url-qr.png";
+        link.download = "secure-short-qr.png";
         link.click();
     });
-</script>
+  </script>
 </body>
-</html>   
+</html>
