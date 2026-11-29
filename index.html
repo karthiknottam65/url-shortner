@@ -28,14 +28,21 @@
     #dismissAlertBtn { background: #ef4444; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer; margin-top: 0.5rem; font-weight: bold; }
     #dismissAlertBtn:hover { background: #dc2626; }
     
-    /* Result Box & QR Code */
+    /* Result Box */
     #result { margin-top: 1.4rem; padding: 1.25rem; background: #0f172a; border: 1px solid #334155; border-radius: 8px; display: flex; flex-direction: column; gap: 1rem; text-align: center; }
     #result a { color: #38bdf8; text-decoration: none; font-weight: 600; word-break: break-all; font-size: 1.1rem; }
     #copyBtn { background: #334155; color: #f8fafc; }
     #copyBtn:hover { background: #475569; }
-    #qrContainer { background: #ffffff; padding: 12px; border-radius: 8px; display: inline-block; margin: 0 auto; }
-    #downloadQrBtn { background: #10b981; color: #0f172a; }
-    #downloadQrBtn:hover { background: #059669; }
+
+    /* QR Code UI Restored */
+    .qr-prompt { margin-top: 1rem; padding: 0.9rem 1rem; background: #0f172a; border: 1px dashed #475569; border-radius: 8px; display: none; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .qr-prompt span { color: #cbd5e1; font-size: 0.9rem; }
+    .qr-gen-btn { padding: 0.5rem 0.9rem; font-size: 0.85rem; background: #0284c7; color: #ffffff; flex-shrink: 0; }
+    .qr-gen-btn:hover { background: #0369a1; }
+    .qr-display { margin-top: 1rem; padding: 1.25rem; background: #0f172a; border: 1px solid #334155; border-radius: 8px; display: none; flex-direction: column; align-items: center; gap: 1rem; }
+    #qrcode { background: #ffffff; padding: 12px; border-radius: 8px; }
+    .download-btn { width: 100%; padding: 0.65rem; font-size: 0.9rem; background: #10b981; color: #0f172a; }
+    .download-btn:hover { background: #059669; }
   </style>
 </head>
 <body>
@@ -64,20 +71,28 @@
         <button id="dismissAlertBtn">Dismiss Alert</button>
     </div>
 
-    <!-- The Result Box (Hidden by default) -->
+    <!-- The Result Box -->
     <div id="result" class="hidden">
         <p style="color: #94a3b8; font-size: 0.9rem;">Your safe, shortened link:</p>
         <a id="shortUrl" href="#" target="_blank"></a>
-        <button id="copyBtn">Copy Link</button>
-        
-        <div id="qrContainer"></div>
-        <button id="downloadQrBtn">Download QR Code (PNG)</button>
+        <button id="copyBtn" type="button">Copy Link</button>
+    </div>
+
+    <!-- Restored QR Prompt & Display -->
+    <div class="qr-prompt" id="qrPrompt">
+      <span>Do you want to generate a QR code?</span>
+      <button type="button" class="qr-gen-btn" id="generateQrBtn">Generate QR</button>
+    </div>
+    
+    <div class="qr-display" id="qrDisplay">
+      <div id="qrcode"></div>
+      <button type="button" class="download-btn" id="downloadQrBtn">Download QR Code (PNG)</button>
     </div>
 
   </div>
 
   <script>
-    const API_ENDPOINT = "https://ovipepopx0.execute-api.ap-south-1.amazonaws.com"; 
+    const API_ENDPOINT = "https://ovipepopx0.execute-api.ap-south-1.amazonaws.com/shorten";
 
     const form = document.getElementById("shortenForm");
     const longUrlInput = document.getElementById("longUrl");
@@ -93,7 +108,12 @@
     const resultDiv = document.getElementById("result");
     const shortUrlDisplay = document.getElementById("shortUrl");
     const copyBtn = document.getElementById("copyBtn");
-    const qrContainer = document.getElementById("qrContainer");
+    
+    // QR Code Elements
+    const qrPrompt = document.getElementById("qrPrompt");
+    const generateQrBtn = document.getElementById("generateQrBtn");
+    const qrDisplay = document.getElementById("qrDisplay");
+    const qrcodeDiv = document.getElementById("qrcode");
     const downloadQrBtn = document.getElementById("downloadQrBtn");
 
     // Hide alert when dismissed
@@ -107,11 +127,14 @@
         // Reset UI state on new submission
         securityAlert.style.display = "none";
         resultDiv.classList.add("hidden");
+        qrPrompt.style.display = "none";
+        qrDisplay.style.display = "none";
+        qrcodeDiv.innerHTML = "";
+        
         submitBtn.textContent = "Scanning & Shortening...";
         submitBtn.disabled = true;
 
         try {
-            // Match the keys expected by app.py (longUrl, customAlias, etc.)
             const payload = { 
                 longUrl: longUrlInput.value.trim(),
                 customAlias: customAliasInput.value.trim() || null,
@@ -141,20 +164,13 @@
 
             // Success Path (HTTP 200)
             if (data.shortUrl) {
-                // 1. Show the Short URL
+                // Show the Short URL
                 shortUrlDisplay.href = data.shortUrl;
                 shortUrlDisplay.textContent = data.shortUrl;
-                
-                // 2. Generate the QR Code
-                qrContainer.innerHTML = ""; 
-                new QRCode(qrContainer, {
-                    text: data.shortUrl,
-                    width: 150,
-                    height: 150
-                });
-
-                // 3. Show the result box
                 resultDiv.classList.remove("hidden");
+                
+                // Show the QR prompt
+                qrPrompt.style.display = "flex";
             }
         } catch (err) {
             threatTitle.textContent = "Connection Error";
@@ -174,10 +190,21 @@
         setTimeout(() => copyBtn.textContent = "Copy Link", 2000);
     });
 
+    // Generate QR Code Button
+    generateQrBtn.addEventListener("click", () => {
+        qrPrompt.style.display = "none";
+        qrDisplay.style.display = "flex";
+        new QRCode(qrcodeDiv, {
+            text: shortUrlDisplay.href,
+            width: 150,
+            height: 150
+        });
+    });
+
     // Download QR Code
     downloadQrBtn.addEventListener("click", () => {
-        const canvas = qrContainer.querySelector("canvas");
-        const img = qrContainer.querySelector("img");
+        const canvas = qrcodeDiv.querySelector("canvas");
+        const img = qrcodeDiv.querySelector("img");
         const dataUrl = canvas ? canvas.toDataURL("image/png") : (img ? img.src : "");
         
         if (!dataUrl) return;
